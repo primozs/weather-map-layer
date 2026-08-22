@@ -343,6 +343,14 @@ export interface Domain {
 	 * they come from, so the reader turns these around to that convention.
 	 */
 	wave_directions_towards?: boolean;
+	/** Default: latest.json catalog (standard Open-Meteo). */
+	catalog_mode?: 'latest_json' | 'concrete_om';
+	/** Floor spatial run folders to this interval (e.g. radar 6h buckets). */
+	spatial_run_interval?: ModelUpdateInterval;
+	/** Valid-time .om basename. Default iso `YYYY-MM-DDTHHMM`. */
+	valid_time_filename?: 'iso' | 'underscore';
+	skip_in_progress_catalog?: boolean;
+	default_variable?: string;
 }
 
 export type ModelDt =
